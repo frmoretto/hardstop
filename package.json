@@ -36,13 +36,13 @@
   "homepage": "https://github.com/frmoretto/hardstop",
   "repository": {
     "type": "git",
-    "url": "https://github.com/frmoretto/hardstop.git"
+    "url": "git+https://github.com/frmoretto/hardstop.git"
   },
   "bugs": {
     "url": "https://github.com/frmoretto/hardstop/issues"
   },
   "bin": {
-    "hardstop": "./bin/install.js"
+    "hardstop": "bin/install.js"
   },
   "files": [
     ".claude-plugin/",
