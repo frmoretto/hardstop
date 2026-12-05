@@ -12,13 +12,15 @@ jobs:
 
     - name: Check version consistency
       run: |
-        PLUGIN_VERSION=$(grep -oP '"version":\s*"\K[^"]+' .claude-plugin/plugin.json)
-        MARKET_VERSION=$(grep -oP '"version":\s*"\K[^"]+' .claude-plugin/marketplace.json)
+        PLUGIN_VERSION=$(jq -r '.version' .claude-plugin/plugin.json)
+        MARKET_VERSION=$(jq -r '.plugins[] | select(.name == "hs") | .version' .claude-plugin/marketplace.json)
+        PACKAGE_VERSION=$(jq -r '.version' package.json)
 
+        echo "package.json version: $PACKAGE_VERSION"
         echo "plugin.json version: $PLUGIN_VERSION"
-        echo "marketplace.json version: $MARKET_VERSION"
+        echo "marketplace.json version (plugin hs): $MARKET_VERSION"
 
-        if [ "$PLUGIN_VERSION" != "$MARKET_VERSION" ]; then
+        if [ "$PLUGIN_VERSION" != "$MARKET_VERSION" ] || [ "$PLUGIN_VERSION" != "$PACKAGE_VERSION" ]; then
           echo "Error: Version mismatch!"
           exit 1
         fi
