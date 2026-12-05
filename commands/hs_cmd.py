@@ -20,9 +20,16 @@ import os
 import tempfile
 
 # Fix Windows console encoding for Unicode output
+# reconfigure() changes the existing streams in place; wrapping them in a new
+# TextIOWrapper closed the original buffers when the wrapper was collected,
+# which broke pytest's output capture on Windows.
 if sys.platform == "win32":
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding='utf-8', errors='replace')
+            except (ValueError, OSError):
+                pass
 
 STATE_DIR = Path.home() / ".hardstop"
 STATE_FILE = STATE_DIR / "state.json"

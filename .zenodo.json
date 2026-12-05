@@ -1,0 +1,22 @@
+{
+  "title": "Hardstop: pre-execution safety validation for AI coding agents",
+  "upload_type": "software",
+  "description": "<p>Hardstop is a pre-execution safety layer for AI coding agents. It checks every shell command and credential-file read against deterministic patterns and, for unknown commands, an LLM analysis, before the command runs.</p><p>It is fail-closed: if the check itself fails (timeout, missing component, invalid or unparseable verdict), the command is blocked, not allowed. Every decision is logged, and bypasses are explicit and limited to a stated number of commands.</p><p>First released as version 1.0.0 on 17 January 2026 (GitHub and npm). This record archives later versions.</p>",
+  "creators": [
+    {
+      "name": "Marinoni Moretto, Francesco",
+      "orcid": "0009-0004-0096-4712"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "keywords": [
+    "AI agents",
+    "AI safety",
+    "fail-closed",
+    "pre-execution",
+    "guardrails",
+    "Claude Code",
+    "shell security"
+  ]
+}

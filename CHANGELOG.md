@@ -2,6 +2,18 @@
 
 All notable changes to Hardstop will be documented in this file.
 
+## [1.4.10] - 2026-12-05
+
+### Added
+- **Citation metadata:** `CITATION.cff` and `.zenodo.json`, so that each GitHub release is archived on Zenodo with a DOI. No change to hooks, patterns or skills.
+
+### Fixed
+- **CI (version-check.yml):** Read the plugin version from `plugins[].version` in `marketplace.json` instead of the first `version` field (which is the marketplace metadata, `1.0.0`), and also check `package.json`.
+- **CI (test.yml):** Python 3.9 is no longer available on the current Ubuntu runners; the matrix now tests 3.10 to 3.13, with `fail-fast: false` so one failing job does not cancel the others.
+- **commands/hs_cmd.py (Windows):** Set UTF-8 output with `reconfigure()` on the existing streams instead of wrapping them in a new `TextIOWrapper`, which closed the original buffers and made the Windows test jobs fail since 1.4.9.
+
+---
+
 ## [1.4.9] - 2026-04-18
 
 ### Added
