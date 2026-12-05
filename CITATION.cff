@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use or refer to Hardstop, please cite it as below."
+title: "Hardstop: pre-execution safety validation for AI coding agents"
+type: software
+authors:
+  - family-names: "Marinoni Moretto"
+    given-names: "Francesco"
+    orcid: "https://orcid.org/0009-0004-0096-4712"
+version: "1.4.10"
+date-released: "2026-12-05"
+license: CC-BY-4.0
+repository-code: "https://github.com/frmoretto/hardstop"
+url: "https://github.com/frmoretto/hardstop"
+abstract: >-
+  Hardstop is a pre-execution safety layer for AI coding agents. It checks
+  every shell command and credential-file read against deterministic
+  patterns and, for unknown commands, an LLM analysis, before the command
+  runs. It is fail-closed: if the check itself fails (timeout, missing
+  component, invalid or unparseable verdict), the command is blocked. Every
+  decision is logged, and bypasses are explicit and limited to a stated
+  number of commands. First released as version 1.0.0 on 17 January 2026.
+keywords:
+  - AI agents
+  - AI safety
+  - fail-closed
+  - pre-execution
+  - guardrails
+  - Claude Code
+  - shell security

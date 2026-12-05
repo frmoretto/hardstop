@@ -2,6 +2,13 @@
 
 All notable changes to Hardstop will be documented in this file.
 
+## [1.4.10] - 2026-12-05
+
+### Added
+- **Citation metadata:** `CITATION.cff` and `.zenodo.json`, so that each GitHub release is archived on Zenodo with a DOI. No change to hooks, patterns or skills.
+
+---
+
 ## [1.4.9] - 2026-04-18
 
 ### Added
